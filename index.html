@@ -256,6 +256,114 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .reveal,.stagger > *{opacity:1;transform:none}
   }
+
+  /* =========================================================
+     PROJECTS — showcase redesign
+     ========================================================= */
+  #projects{counter-reset:feat}
+
+  /* ---- featured case studies ---- */
+  .featured{counter-increment:feat;padding:46px 46px 40px;margin-bottom:44px;border-radius:28px;
+    background:
+      radial-gradient(900px 420px at 100% 0%,rgba(139,92,246,.16),transparent 60%),
+      radial-gradient(700px 380px at 0% 100%,rgba(34,211,238,.10),transparent 60%),
+      linear-gradient(180deg,rgba(22,20,40,.75),rgba(12,11,24,.75));
+    border:1px solid rgba(139,92,246,.22);
+    box-shadow:0 40px 90px -40px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06);
+    transition:border-color .4s,box-shadow .4s}
+  .featured:hover{border-color:rgba(139,92,246,.45);box-shadow:0 50px 110px -40px rgba(139,92,246,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+  .featured h3{font-size:clamp(1.8rem,3.4vw,2.7rem);letter-spacing:-.02em;
+    background:linear-gradient(90deg,#fff 30%,#c4b5fd 70%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .featured .p-meta{display:inline-flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px;color:var(--cyan)}
+  .f-lead{font-size:1.06rem;line-height:1.75;color:#d4d2e6}
+  .f-badge{box-shadow:0 0 24px -6px currentColor}
+
+  /* stats */
+  .f-stats{gap:14px}
+  .f-stats div{position:relative;overflow:hidden;padding:18px 22px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(139,92,246,.12),rgba(34,211,238,.04));border:1px solid rgba(139,92,246,.25);
+    transition:transform .3s,border-color .3s}
+  .f-stats div::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(var(--violet),var(--cyan))}
+  .f-stats div:hover{transform:translateX(6px);border-color:rgba(34,211,238,.45)}
+  .f-stats b{font-size:2.3rem}
+
+  /* screenshots: one large browser-framed hero + strip */
+  .featured .shots{grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 14px;perspective:1600px}
+  .featured .shots .shot:first-child{grid-column:1 / -1;padding-top:34px;border-radius:16px;
+    background:linear-gradient(180deg,#1c1a33,#121124);border-color:rgba(139,92,246,.3);
+    transform:rotateX(7deg) scale(.985);transform-origin:50% 100%;
+    box-shadow:0 40px 80px -30px rgba(139,92,246,.55),0 0 0 1px rgba(255,255,255,.03)}
+  .featured .shots .shot:first-child::before{content:"";position:absolute;top:13px;left:16px;width:10px;height:10px;border-radius:50%;
+    background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840;z-index:2}
+  .featured .shots .shot:first-child::after{content:"";position:absolute;top:9px;left:72px;right:22%;height:17px;border-radius:6px;background:rgba(255,255,255,.06)}
+  .featured .shots .shot:first-child img{aspect-ratio:21/10;object-position:top left}
+  .featured .shots .shot:first-child span{opacity:1;font-size:.82rem}
+  .featured .shots .shot:first-child:hover{transform:rotateX(0) scale(1);box-shadow:0 50px 100px -30px rgba(139,92,246,.7)}
+  .featured .shots .shot:first-child:hover img{transform:scale(1.02)}
+  .featured .shots .shot:not(:first-child){border-radius:14px}
+  .featured .shots .shot:not(:first-child) img{aspect-ratio:16/10}
+  .shots-hint{color:var(--muted);font-size:.82rem;margin:0 0 26px;font-family:'JetBrains Mono'}
+  .featured .shots + .f-grid{margin-top:26px}
+
+  /* feature columns */
+  .f-grid{gap:18px}
+  .f-col{position:relative;overflow:hidden;padding:26px 24px;border-radius:18px;
+    background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--line);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+  .f-col::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--pink));opacity:.7}
+  .f-col:hover{transform:translateY(-6px);border-color:rgba(139,92,246,.4);box-shadow:0 24px 50px -24px rgba(139,92,246,.5)}
+  .f-col h4{font-size:1.08rem;margin-bottom:14px}
+  .f-col li{margin-bottom:9px;line-height:1.55}
+
+  /* request flow as numbered steps */
+  .f-flow{counter-reset:step;gap:12px;padding:22px;border-radius:18px;border:1px solid rgba(34,211,238,.25);
+    background:linear-gradient(90deg,rgba(34,211,238,.07),rgba(139,92,246,.07))}
+  .f-flow span{counter-increment:step;display:inline-flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border-radius:999px;
+    background:rgba(6,6,12,.55);border:1px solid var(--line);color:#e9e7f7}
+  .f-flow span::before{content:counter(step);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    font-family:'JetBrains Mono';font-size:.75rem;color:#fff;background:linear-gradient(135deg,var(--violet),var(--cyan))}
+  .f-flow code{padding:6px 10px;border-radius:8px;background:rgba(34,211,238,.08);border:1px dashed rgba(34,211,238,.35)}
+  .f-flow i{font-size:1.1rem;background:linear-gradient(90deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* API chips */
+  .f-api code{padding:7px 12px;border-radius:10px;background:rgba(10,10,20,.7);transition:border-color .25s,transform .25s}
+  .f-api code:hover{border-color:rgba(244,114,182,.5);transform:translateY(-2px)}
+
+  /* footer: tags + buttons */
+  .f-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;border-top:1px solid var(--line)}
+  .f-foot .f-note{flex-basis:100%;order:3;margin-top:0}
+  .p-tags span{padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(139,92,246,.10));
+    border:1px solid rgba(34,211,238,.25);transition:transform .25s,border-color .25s}
+  .p-tags span:hover{transform:translateY(-2px);border-color:var(--cyan)}
+  .p-links a{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border:none;color:#fff;font-weight:500;
+    background:linear-gradient(90deg,var(--violet),#6d28d9);box-shadow:0 10px 30px -10px rgba(139,92,246,.8)}
+  .p-links a:hover{background:linear-gradient(90deg,#9f7aea,var(--violet));box-shadow:0 16px 40px -10px rgba(139,92,246,1)}
+
+  /* ---- smaller project cards ---- */
+  .projects{gap:26px}
+  .project{border-radius:22px;padding:28px;
+    background:linear-gradient(180deg,rgba(24,22,44,.7),rgba(12,11,24,.7));
+    box-shadow:0 30px 60px -36px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05)}
+  .project::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(135deg,var(--violet),transparent 40%,transparent 60%,var(--cyan));opacity:0;transition:opacity .4s;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .project:hover::before{opacity:1}
+  .project:hover{border-color:transparent}
+  .p-num{display:inline-block;align-self:flex-start;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+  .p-icon{width:58px;height:58px;border-radius:16px;font-size:1.65rem}
+  .p-shot{border-radius:14px}
+  .p-shot img{aspect-ratio:16/9}
+  .project h3{font-size:1.4rem;letter-spacing:-.01em}
+  .project p{line-height:1.65}
+  .project .p-links{margin-top:18px}
+
+  @media (max-width:900px){
+    .featured{padding:28px 22px}
+    .featured .shots{grid-template-columns:repeat(3,1fr);gap:8px}
+    .featured .shots .shot:first-child{transform:none}
+    .featured .shots .shot:first-child img{aspect-ratio:16/10}
+    .f-flow span{font-size:.82rem}
+  }
 </style>
 </head>
 <body>
@@ -305,14 +413,14 @@
         <div class="photo-chip">SLIIT · 3rd year IT</div>
       </div>
       <div class="about-text reveal">
-        <p>I'm a third-year BSc (Hons) Information Technology undergraduate at SLIIT, Malabe, with 2+ years of hands-on development experience — including a freelance client project and a real-world app built for a university — across full-stack MERN and PHP/MySQL web applications and a native Android app.</p>
+        <p>I'm a third-year BSc (Hons) Information Technology undergraduate at SLIIT, Malabe, with 2+ years of hands-on development experience — including a freelance client project and a real-world app built for a university — across full-stack MERN, Java Spring Boot and PHP/MySQL web applications and a native Android app.</p>
         <p>I've also worked as a Data Analyst Intern at HNB Assurance PLC, cleaning insurance datasets, running exploratory analysis and building Excel dashboards that cut down manual reporting.</p>
         <p>I'm looking for an <strong>industrial training / internship</strong> in Software Engineering, Application Support or Data roles — available for a minimum 6-month placement.</p>
       </div>
     </div>
       <div class="stats stats-row stagger">
         <div class="stat glass"><b class="count" data-to="2">0</b><small>+ years building software</small></div>
-        <div class="stat glass"><b class="count" data-to="6">0</b><small>full-stack, mobile &amp; automation projects</small></div>
+        <div class="stat glass"><b class="count" data-to="7">0</b><small>full-stack, mobile &amp; automation projects</small></div>
         <div class="stat glass"><b class="count" data-to="1">0</b><small>industry internship</small></div>
         <div class="stat glass"><b class="count" data-to="3">0</b><small>languages spoken</small></div>
       </div>
@@ -330,7 +438,7 @@
       </div>
       <div class="skill-group glass" style="--c:var(--cyan)">
         <h3>Frameworks</h3>
-        <div class="chips"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Jetpack Compose</span><span class="chip">Flutter (basic)</span></div>
+        <div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring Security (JWT)</span><span class="chip">Hibernate / JPA</span><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Jetpack Compose</span><span class="chip">Flutter (basic)</span></div>
       </div>
       <div class="skill-group glass" style="--c:var(--pink)">
         <h3>Databases</h3>
@@ -338,7 +446,7 @@
       </div>
       <div class="skill-group glass" style="--c:#facc15">
         <h3>Tools & Data</h3>
-        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Android Studio</span><span class="chip">MS Excel</span><span class="chip">Pivot Tables</span><span class="chip">Power BI (basic)</span></div>
+        <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Maven</span><span class="chip">Android Studio</span><span class="chip">MS Excel</span><span class="chip">Pivot Tables</span><span class="chip">Power BI (basic)</span></div>
       </div>
       <div class="skill-group glass" style="--c:#34d399">
         <h3>UI / UX</h3>
@@ -462,6 +570,78 @@
 
       <div class="f-foot">
         <div class="p-tags"><span>React</span><span>Vite</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Responsive design</span></div>
+      </div>
+    </article>
+
+    <!-- FEATURED: LEARNHUB (JAVA SPRING BOOT) -->
+    <article class="featured glass reveal">
+      <div class="f-head">
+        <div>
+          <span class="f-badge" style="color:#fb923c;background:rgba(251,146,60,.12);border-color:rgba(251,146,60,.3)">★ Featured · Java Spring Boot</span>
+          <h3>LearnHub — Learning Management System</h3>
+          <div class="p-meta">Spring Boot · MySQL · JWT · Individual project · 2026</div>
+          <p class="f-lead">A Moodle-style LMS with separate Admin, Lecturer and Student portals. Lecturers publish courses with an enrollment key, share weekly materials and set assignments; students enroll, download content, submit work before the deadline and get marks and feedback.</p>
+        </div>
+        <div class="f-stats">
+          <div><b>32</b><small>REST endpoints</small></div>
+          <div><b>7</b><small>JPA entities in MySQL</small></div>
+          <div><b>3</b><small>role-based portals</small></div>
+        </div>
+      </div>
+      <div class="shots">
+        <button class="shot" data-group="lh" data-cap="Admin: course page with weekly content" data-hover><img src="img/learnhub-course-admin.jpg" alt="Admin: course page with weekly content" loading="lazy"><span>Admin: course page with weekly content</span></button>
+        <button class="shot" data-group="lh" data-cap="Assignment submissions: on time / late" data-hover><img src="img/learnhub-submissions.jpg" alt="Assignment submissions: on time / late" loading="lazy"><span>Assignment submissions: on time / late</span></button>
+        <button class="shot" data-group="lh" data-cap="Grading a submission with marks and feedback" data-hover><img src="img/learnhub-grade.jpg" alt="Grading a submission with marks and feedback" loading="lazy"><span>Grading a submission with marks and feedback</span></button>
+        <button class="shot" data-group="lh" data-cap="Student portal: materials and assignment" data-hover><img src="img/learnhub-student-course.jpg" alt="Student portal: materials and assignment" loading="lazy"><span>Student portal: materials and assignment</span></button>
+        <span class="shot-extra" hidden data-group="lh" data-cap="Login and register page" data-src="img/learnhub-login.jpg"></span>
+        <span class="shot-extra" hidden data-group="lh" data-cap="Admin dashboard: users, courses and enrollments" data-src="img/learnhub-admin-dashboard.jpg"></span>
+        <span class="shot-extra" hidden data-group="lh" data-cap="Admin: courses with enrollment keys" data-src="img/learnhub-courses.jpg"></span>
+        <span class="shot-extra" hidden data-group="lh" data-cap="Student: browse and enroll in courses" data-src="img/learnhub-browse-courses.jpg"></span>
+      </div>
+      <p class="shots-hint">Click any screenshot to browse all 8 · use ← → to switch</p>
+
+      <div class="f-grid">
+        <div class="f-col">
+          <h4>🛠 Admin / Lecturer</h4>
+          <ul>
+            <li>Courses with an enrollment key</li>
+            <li>Weekly sections with file uploads and links</li>
+            <li>Assignments with deadline and max marks</li>
+            <li>Download submissions, give marks and feedback</li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>🎓 Student</h4>
+          <ul>
+            <li>Browse courses and enroll with the key</li>
+            <li>Download weekly lecture materials</li>
+            <li>Submit or re-submit until graded</li>
+            <li>Late submissions flagged automatically</li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h4>⚙️ Under the hood</h4>
+          <ul>
+            <li>Spring Security with stateless <code>JWT</code> and BCrypt</li>
+            <li>Role-based and course-ownership access checks</li>
+            <li>Spring Data JPA / Hibernate on MySQL</li>
+            <li>Bean Validation and global JSON error handling</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="f-flow">
+        <span>Student uploads work</span><i>→</i><code>POST /api/assignments/{id}/submit</code><i>→</i><span>Late flag set from deadline</span><i>→</i><code>PUT /api/submissions/{id}/grade</code><i>→</i><span>📊 Marks and feedback shown</span>
+      </div>
+
+      <div class="f-api">
+        <code><b>POST</b> /api/auth/login</code><code><b>POST</b> /api/lecturer/courses</code><code><b>POST</b> /api/student/courses/{id}/enroll</code><code><b>GET</b> /api/courses/{id}/content</code>
+        <code><b>POST</b> /api/sections/{id}/files</code><code><b>GET</b> /api/materials/{id}/download</code><code><b>POST</b> /api/courses/{id}/assignments</code><code><b>GET</b> /api/assignments/{id}/submissions</code>
+      </div>
+
+      <div class="f-foot">
+        <div class="p-tags"><span>Java 21</span><span>Spring Boot</span><span>Spring Security</span><span>JWT</span><span>Hibernate / JPA</span><span>MySQL</span><span>Maven</span><span>JavaScript</span><span>Git</span></div>
+        <div class="p-links"><a href="https://github.com/Saru24-prog/learnhub-lms" target="_blank" rel="noopener">View code on GitHub ↗</a></div>
       </div>
     </article>
 
@@ -645,7 +825,7 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Typed role ---------- */
-  const roles = ['Software Engineering Undergraduate','Full-Stack MERN Developer','Android Developer','Data Analyst'];
+  const roles = ['Software Engineering Undergraduate','Java Spring Boot Developer','Full-Stack MERN Developer','Android Developer','Data Analyst'];
   const typedEl = document.getElementById('typed');
   let ri = 0, ci = 0, del = false;
   function type(){
